@@ -1,1 +1,7 @@
-<p>search works!</p>
+<div>
+    <input 
+        type="text"
+        [(ngModel)]="mot_cle" />
+    <button (click)="Rechercher()">Rechercher</button>
+</div>
+<p>Tu as cherche: {{ mot_cle }}</p>

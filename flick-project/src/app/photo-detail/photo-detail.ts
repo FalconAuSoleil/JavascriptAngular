@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   templateUrl: './photo-detail.html',
   styleUrl: './photo-detail.css',
 })
-export class PhotoDetail {}
+export class PhotoDetail {
+  message = "";
+
+  ma_fct() {
+    this.message = 'Bjr';
+  }
+}
