@@ -1,7 +1,8 @@
 <div>
-    <input 
+    <input
         type="text"
-        [(ngModel)]="mot_cle" />
+        [(ngModel)]="mot_cle"
+        (keyup.enter)="Rechercher()" />
     <button (click)="Rechercher()">Rechercher</button>
 </div>
-<p>Tu as cherche: {{ mot_cle }}</p>
+<p>Dernière recherche : {{ mot_cle || 'Aucune recherche enregistrée' }}</p>

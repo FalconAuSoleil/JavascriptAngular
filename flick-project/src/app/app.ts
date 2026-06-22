@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { PhotoDetail } from './photo-detail/photo-detail'; 
+import { PhotoDetail } from './photo-detail/photo-detail';
 import { Search } from './search/search';
+import { Results } from './results/results';
 
 @Component({
   selector: 'app-root',
-  imports: [PhotoDetail, Search],
+  imports: [PhotoDetail, Search, Results],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

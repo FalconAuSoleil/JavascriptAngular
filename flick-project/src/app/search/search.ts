@@ -14,8 +14,8 @@ export class Search {
   constructor(private flickrService: Flickr) {}
 
   Rechercher() {
-      this.flickrService.searchPhotos(this.mot_cle).subscribe((data: any) => {
-      console.log(data);  // ← ouvre F12 dans le navigateur pour voir les photos
+    this.flickrService.searchPhotos(this.mot_cle).subscribe((data) => {
+      this.flickrService.photos$.next(data.items);
     });
   }
 }

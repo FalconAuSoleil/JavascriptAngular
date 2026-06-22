@@ -1,1 +1,15 @@
-<p>results works!</p>
+<div class="results-grid">
+  @for (photo of photos; track photo.link) {
+    <div class="photo-card">
+      <img [src]="photo.media.m" [alt]="photo.title" />
+      <div class="photo-info">
+        <p class="photo-title">{{ photo.title || 'Sans titre' }}</p>
+        <p class="photo-author">{{ photo.author }}</p>
+        <p class="photo-date">{{ photo.date_taken | date:'dd/MM/yyyy' }}</p>
+      </div>
+    </div>
+  }
+  @if (photos.length === 0) {
+    <p class="no-results">Aucun résultat pour l'instant</p>
+  }
+</div>
