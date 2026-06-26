@@ -1,0 +1,26 @@
+<button (click)="mode = 'grille'">Grille</button>
+<button (click)="mode = 'slider'">Slider</button>
+
+<!-- grille -->
+<div *ngIf="mode === 'grille'" class="grille">
+  <div *ngFor="let photo of photos" class="photo-card" (click)="onPhotoClick(photo)">
+    <img [src]="getUrl(photo)" [alt]="photo.title" />
+    <p>{{ photo.title || 'Sans titre' }}</p>
+    <p>{{ photo.ownername }}</p>
+    <p>{{ getDate(photo.dateupload) }}</p>
+  </div>
+</div>
+
+<!-- slider -->
+<div *ngIf="mode === 'slider'" class="slider">
+  <button (click)="Precedent()">←</button>
+  <div *ngIf="photos[index]" (click)="onPhotoClick(photos[index])">
+    <img [src]="getUrl(photos[index])" [alt]="photos[index].title" />
+    <p>{{ photos[index].title || 'Sans titre' }}</p>
+    <p>{{ photos[index].ownername }}</p>
+    <p>{{ getDate(photos[index].dateupload) }}</p>
+  </div>
+  <button (click)="Suivant()">→</button>
+</div>
+
+<app-photo-detail [photo]="photoSelectionnee" />

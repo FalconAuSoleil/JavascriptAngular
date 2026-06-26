@@ -1,0 +1,6 @@
+<app-filter (filtresChange)="onFiltresChange($event)" />
+
+<input [(ngModel)]="mot_cle" placeholder="Mot-clé..." (keyup.enter)="Rechercher()" />
+<button (click)="Rechercher()">Rechercher</button>
+
+<app-results [photos]="photos" [getUrl]="getUrl.bind(this)" />

@@ -1,0 +1,32 @@
+<select [(ngModel)]="filtres.taille">
+  <option value="">Tailles</option>
+  <option value="s">Petite</option>
+  <option value="m">Moyenne</option>
+  <option value="l">Grande</option>
+</select>
+
+<input type="date" [(ngModel)]="filtres.dateMin" placeholder="Date minimum" />
+<input type="date" [(ngModel)]="filtres.dateMax" placeholder="Date maximum" />
+
+<select [(ngModel)]="filtres.tri">
+  <option value="relevance">Pertinence</option>
+  <option value="date-posted-desc">Plus récent</option>
+  <option value="date-posted-asc">Plus ancien</option>
+  <option value="interestingness-desc">Intérêt</option>
+</select>
+
+<select [(ngModel)]="filtres.safeSearch">
+  <option value="1">Safe</option>
+  <option value="2">Modéré</option>
+  <option value="3">NSFW</option>
+</select>
+
+<input type="text" [(ngModel)]="filtres.tags" placeholder="Tags ex: cheval" />
+
+<select [(ngModel)]="filtres.galerie">
+  <option value="">Galerie : peu importe</option>
+  <option value="1">Dans une galerie</option>
+  <option value="0">Hors galerie</option>
+</select>
+
+<button (click)="Appliquer()">Appliquer</button>

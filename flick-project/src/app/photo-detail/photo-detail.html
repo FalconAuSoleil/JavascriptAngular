@@ -1,0 +1,30 @@
+<div *ngIf="photo" class="overlay" (click)="fermer()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <button (click)="fermer()">✕</button>
+
+    <img [src]="photo.url_m" [alt]="photo.title" />
+    <h2>{{ photo.title || 'Sans titre' }}</h2>
+    <p>Auteur : {{ photo.ownername }}</p>
+
+    <!-- Localisation -->
+    <div *ngIf="localisation">
+      <p> {{ localisation.locality?._content }}, {{ localisation.country?._content }}</p>
+    </div>
+
+    <!-- Autres photos de l'auteur -->
+    <h3>Autres photos de l'auteur</h3>
+    <div class="photos-auteur">
+      <div *ngFor="let p of photosAuteur">
+        <img [src]="p.url_m" [alt]="p.title" />
+      </div>
+    </div>
+
+    <!-- Commentaires -->
+    <h3>Commentaires</h3>
+    <p *ngIf="commentaires.length === 0">Aucun commentaire.</p>
+    <div *ngFor="let c of commentaires">
+      <p><strong>{{ c.authorname }}</strong> : {{ c._content }}</p>
+    </div>
+
+  </div>
+</div>
